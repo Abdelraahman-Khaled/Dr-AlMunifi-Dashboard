@@ -434,6 +434,10 @@ const RichTextEditor = forwardRef<any, RichTextEditorProps>((props, ref) => {
       Underline,
       Link.configure({
         openOnClick: false,
+        // Tiptap adds rel="noopener noreferrer nofollow" by default; SEO wants links followed
+        HTMLAttributes: {
+          rel: "noopener noreferrer",
+        },
       }),
       Image,
       TextAlign.configure({
